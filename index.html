@@ -146,8 +146,8 @@
                             // 4 is x position, 5 is y position
                             if(
                                 item.str != "" && 
-                                item.transform[4] == POSITION_OF[col].x && 
-                                item.transform[5] == POSITION_OF[col].y
+                                Math.abs(item.transform[4] - POSITION_OF[col].x) < 0.01 && 
+                                Math.abs(item.transform[5] - POSITION_OF[col].y) < 0.01
                             ){
                                 currPage[col] = item.str;
                                 break;
@@ -160,8 +160,8 @@
                     for(let item of content.items){
                         if(
                             item.str != "" && 
-                            item.transform[4] == SHIP_TO.x && 
-                            item.transform[5] == SHIP_TO.y
+                            Math.abs(item.transform[4] - SHIP_TO.x) < 0.01 && 
+                            Math.abs(item.transform[5] - SHIP_TO.y) < 0.01
                         ){
                             readingShipTo = true;
                         }
@@ -200,7 +200,7 @@
                             if(
                                 item.str != "" && 
                                 item.transform[4] >= ORDERS[col].x && 
-                                item.transform[5] == ORDERS[col].y
+                                Math.abs(item.transform[5] - ORDERS[col].y) < 0.01
                             ){
                                 orders[col].push(item.str);
                             }
