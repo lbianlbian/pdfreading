@@ -55,6 +55,13 @@
             ];
             // repeat each order modelNumber by its qtyShipped times
             for(let i = 0; i < page.orders.modelNumber.length; i++){
+                // if the model number ends in a dash, it was incorrectly split between lines. Collapse into 1
+                if(page.orders.modelNumber[i].slice(-1) == "-"){
+                  page.orders.modelNumber[i] = page.orders.modelNumber[i] + page.orders.modelNumber[i + 1];
+                  page.orders.modelNumber.splice(i + 1, 1);
+                  // this should be fine bwecause the model number list would be incorrectly longer than the qty shipped list, so it corrects it
+                  // if the model number went onto 2 lines, then the qty shipped would be blank for the erroneous second line probably
+                }
                 let repeatTimes = page.orders.qtyShipped[i];
                 for(let j = 0; j < repeatTimes; j++){
                     rows.push(page.orders.modelNumber[i]);
