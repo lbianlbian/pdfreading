@@ -212,6 +212,10 @@
                             ){
                                 orders[col].push(item.str);
                             }
+                          else if(col == "qtyShipped" && item.str != "" && item.transform[4] >= ORDERS[col].x && Math.abs(item.transform[5] - ORDERS[col].y) < 4){
+                            // for double digit qty shipped, the y positioning in ORDERS is slightly wrong
+                            orders.qtyShipped.push(item.str);
+                          }
                         }
                     }
                     currPage.orders = orders;
