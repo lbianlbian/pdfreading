@@ -14,6 +14,7 @@
 <body>
   <div class="container">
     <h2>Convert Home Depot PDF to CSV</h2>
+    <p> After getting the csv file from here, upload with the Old TiffanyDirect format option </p>
     <label for="pdf-upload">Choose PDF</label>
     <input type="file" id="pdf-upload" accept="application/pdf">
     <div id="pdf-text">PDF text will appear here.</div>
@@ -107,11 +108,11 @@
             x: 312.38,
             y: 27
         },
-        internetNumber: {
+        internetNumber: {  // not used but here likely in case needed?
             "x": 312.38,
             "y": 106
         },
-        itemDescription: {
+        itemDescription: {  // not used but here likely in case needed
             "x": 505.4,
             "y": 308
         },
@@ -139,10 +140,10 @@
                 for (let i = 1; i <= pdf.numPages; i++) {
                     const page = await pdf.getPage(i);
                     const content = await page.getTextContent();
+                    console.log(content);
                     let currPage = {};
                     for(let col in POSITION_OF){
                         for(let item of content.items){
-                          console.log(item);
                             // 4 is x position, 5 is y position
                             if(
                                 item.str != "" && 
