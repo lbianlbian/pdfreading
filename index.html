@@ -20,7 +20,8 @@
     <div id="pdf-text">PDF text will appear here.</div>
   </div>
   <script type="module">
-    import * as pdfjsLib from 'https://mozilla.github.io/pdf.js/build/pdf.mjs';
+    import * as pdfjsLib from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs';
+    //import * as pdfjsLib from 'https://mozilla.github.io/pdf.js/build/pdf.mjs';
 
       pdfjsLib.GlobalWorkerOptions.workerSrc =
         'https://mozilla.github.io/pdf.js/build/pdf.worker.mjs';
